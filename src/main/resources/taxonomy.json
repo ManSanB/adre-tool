@@ -1,0 +1,323 @@
+[
+  {
+    "id": "D1",
+    "name": "D1 · Arquitectura estructural",
+    "description": "",
+    "children": [
+      {
+        "id": "D1.C1",
+        "name": "Estilo arquitectónico",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D1.C2",
+        "name": "Descomposición",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D1.C3",
+        "name": "Límites de componentes y servicios",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D1.C4",
+        "name": "Asignación de responsabilidades",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D1.C5",
+        "name": "Organización de dependencias",
+        "description": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "D2",
+    "name": "D2 · Comportamiento e integración",
+    "description": "",
+    "children": [
+      {
+        "id": "D2.C1",
+        "name": "Patrones de comunicación",
+        "description": "",
+        "children": [
+          {
+            "id": "D2.C1.S1",
+            "name": "Síncrona",
+            "description": "",
+            "children": []
+          },
+          {
+            "id": "D2.C1.S2",
+            "name": "Asíncrona",
+            "description": "",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "D2.C2",
+        "name": "Interacción síncrona y asíncrona",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D2.C3",
+        "name": "Contratos de API",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D2.C4",
+        "name": "Orquestación y coreografía",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D2.C5",
+        "name": "Procesamiento de eventos",
+        "description": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "D3",
+    "name": "D3 · Datos e información",
+    "description": "",
+    "children": [
+      {
+        "id": "D3.C1",
+        "name": "Propiedad de los datos",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D3.C2",
+        "name": "Modelos de persistencia",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D3.C3",
+        "name": "Topología de almacenamiento",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D3.C4",
+        "name": "Consistencia",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D3.C5",
+        "name": "Replicación",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D3.C6",
+        "name": "Caché",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D3.C7",
+        "name": "Flujos de datos",
+        "description": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "D4",
+    "name": "D4 · Tecnología y plataforma",
+    "description": "",
+    "children": [
+      {
+        "id": "D4.C1",
+        "name": "Selección de lenguaje, framework y plataforma",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D4.C2",
+        "name": "Selección de tecnología de base de datos",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D4.C3",
+        "name": "Servicios cloud",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D4.C4",
+        "name": "Infraestructura",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D4.C5",
+        "name": "Tecnología de despliegue",
+        "description": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "D5",
+    "name": "D5 · Seguridad y cumplimiento",
+    "description": "",
+    "children": [
+      {
+        "id": "D5.C1",
+        "name": "Mecanismos de autenticación y autorización",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D5.C2",
+        "name": "Arquitectura de cifrado",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D5.C3",
+        "name": "Límites de confianza",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D5.C4",
+        "name": "Controles de seguridad",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D5.C5",
+        "name": "Mecanismos técnicos de cumplimiento",
+        "description": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "D6",
+    "name": "D6 · Arquitectura operacional",
+    "description": "",
+    "children": [
+      {
+        "id": "D6.C1",
+        "name": "Observabilidad",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D6.C2",
+        "name": "Arquitectura de logging y monitoreo",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D6.C3",
+        "name": "Recuperación ante incidentes",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D6.C4",
+        "name": "Operaciones de resiliencia",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D6.C5",
+        "name": "Gestión de capacidad",
+        "description": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "D7",
+    "name": "D7 · Gobernanza y organización",
+    "description": "",
+    "children": [
+      {
+        "id": "D7.C1",
+        "name": "Estándares arquitectónicos",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D7.C2",
+        "name": "Derechos de decisión",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D7.C3",
+        "name": "Propiedad de los servicios",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D7.C4",
+        "name": "Políticas de revisión arquitectónica",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D7.C5",
+        "name": "Responsabilidades de equipos sobre componentes",
+        "description": "",
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "D8",
+    "name": "D8 · Evolución y ciclo de vida",
+    "description": "",
+    "children": [
+      {
+        "id": "D8.C1",
+        "name": "Estrategia de migración",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D8.C2",
+        "name": "Modernización arquitectónica",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D8.C3",
+        "name": "Estrategia de reemplazo",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D8.C4",
+        "name": "Transición por etapas",
+        "description": "",
+        "children": []
+      },
+      {
+        "id": "D8.C5",
+        "name": "Estrategia de refactorización",
+        "description": "",
+        "children": []
+      }
+    ]
+  }
+]

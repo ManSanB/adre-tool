@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>ADR-E · EADT v0.2 · Decisiones arquitectónicas</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css?v=5" rel="stylesheet"/>
+<!-- Requiere internet para cargar la librería del grafo -->
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+<aside id="sidebar">
+<h1>ADR-E</h1>
+<p class="sub">Registro de decisiones arquitectónicas</p>
+<button class="side-new" id="btn-new" type="button"><span aria-hidden="true">+</span> Nueva decisión</button>
+<div id="dash"></div>
+</aside>
+<main>
+<nav class="tabs" role="tablist">
+<button class="tab-btn active" data-tab="def">Definición</button>
+<button class="tab-btn" data-tab="vis">Visualización</button>
+<button class="tab-btn" data-tab="qry">Consultas</button>
+</nav>
+<div hidden="" id="toast" role="status"></div>
+<!-- TAB 1: definición -->
+<section class="tab active" id="tab-def">
+<!-- Mitad superior: tarjetas -->
+<div id="def-top">
+<div class="cards" id="cards"></div>
+</div>
+<!-- Mitad inferior: editor con 3 sub-pestañas -->
+<div id="def-bottom">
+<p class="empty" id="editor-empty">Selecciona una tarjeta para editarla o pulsa <b>+</b> para crear una nueva decisión.</p>
+<div hidden="" id="editor">
+<div class="editor-head">
+<h2 id="form-title"></h2>
+<span class="tag" hidden="" id="code-badge"></span>
+</div>
+<nav class="subtabs">
+<button class="sub-btn active" data-sub="id">1 · Identificación</button>
+<button class="sub-btn" data-sub="det">2 · Detalles y relaciones</button>
+<button class="sub-btn" data-sub="exp">3 · Explicabilidad</button>
+</nav>
+<form id="adr-form" onsubmit="return false">
+<!-- Sub-pestaña 1 -->
+<div class="subpanel active" id="sub-id">
+<label>Título
+                <span class="hint" id="title-hint"></span>
+<input id="f-title" placeholder="Ej.: Usar AKS para los pods de Kubernetes"/>
+</label>
+<div class="field popup-field"><span class="lbl">Dominio primario *</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-domain"></div><button data-popup="domain" type="button">Seleccionar</button></div></div><div class="field popup-field"><span class="lbl">Categoría *</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-category"></div><button data-popup="category" type="button">Seleccionar</button></div></div><div class="field popup-field"><span class="lbl">Subcategoría opcional</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-subcategory"></div><button data-popup="subcategory" type="button">Seleccionar</button></div></div><div class="field popup-field"><span class="lbl">Dominios secundarios</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-secondary"></div><button data-popup="secondary" type="button">Seleccionar</button></div></div><div class="field popup-field"><span class="lbl">Facetas y perspectivas</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-facets"></div><button data-popup="facets" type="button">Seleccionar</button></div></div><label>Procedencia<textarea id="f-provenance"></textarea></label><label>Ambigüedad no resuelta<textarea id="f-ambiguity"></textarea></label>
+<div class="field popup-field"><span class="lbl">Estado</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-status"></div><button data-popup="status" type="button">Seleccionar</button></div></div>
+</div>
+<!-- Sub-pestaña 2 -->
+<div class="subpanel" id="sub-det">
+<label>Contexto
+                <span class="hint">¿Qué situación o necesidad originó la decisión?</span>
+<textarea id="f-context" rows="3"></textarea>
+</label>
+<label>Decisión adoptada
+                <span class="hint">¿Qué alternativa se eligió?</span>
+<textarea id="f-decision" rows="2"></textarea>
+</label>
+<div class="two">
+<label>Alternativas consideradas
+                  <span class="hint">Opciones evaluadas y por qué se descartaron.</span>
+<textarea id="f-alternatives" rows="3"></textarea>
+</label>
+</div>
+<div class="field popup-field"><span class="lbl">Consecuencias</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-impacts"></div><button data-popup="impacts" type="button">Editar consecuencias</button></div></div><div class="field popup-field"><span class="lbl">Decisiones relacionadas</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-related"></div><button data-popup="related" type="button">Seleccionar</button></div></div>
+</div>
+<!-- Sub-pestaña 3 -->
+<div class="subpanel" id="sub-exp">
+<label>Justificación (rationale)
+                <span class="hint">¿Por qué se eligió? Criterios y razones que la sustentan.</span>
+<textarea id="f-justification" rows="3"></textarea>
+</label>
+<div class="two">
+<label>What-if
+                  <span class="hint">¿Qué pasaría si la decisión cambiara?</span>
+<textarea id="f-whatif" rows="2"></textarea>
+</label>
+<label>Who
+                  <span class="hint">¿Quiénes se ven afectados o participan?</span>
+<textarea id="f-who" rows="2"></textarea>
+</label>
+<label>Where
+                  <span class="hint">¿Dónde aplica la decisión?</span>
+<textarea id="f-where" rows="2"></textarea>
+</label>
+<label>When
+                  <span class="hint">¿Cuándo se tomó o cuándo es válida?</span>
+<textarea id="f-when" rows="2"></textarea>
+</label>
+</div>
+<div class="field popup-field"><span class="lbl">Propósito de la explicación</span><div class="chips-row popup-summary-row"><div aria-live="polite" class="popup-summary" id="summary-purposes"></div><button data-popup="purposes" type="button">Seleccionar</button></div></div>
+</div>
+</form>
+<div class="actions">
+<button class="primary" id="btn-save">Guardar</button>
+<button class="danger" hidden="" id="btn-delete">Eliminar</button>
+<button id="btn-close" type="button">Cerrar</button>
+</div>
+</div>
+</div>
+</section>
+<!-- TAB 2: visualización -->
+<section class="tab" id="tab-vis">
+<div class="detail-grid">
+<div class="detail-main">
+<h2>Grafo de decisiones</h2>
+<p class="hint">Las decisiones sin relaciones aparecen como nodos aislados. El color indica el dominio primario.</p>
+<button id="fit-graph" type="button">Ajustar grafo</button><div id="graph"></div>
+<h2>Estadísticas</h2>
+<div id="stats"></div>
+</div>
+<aside class="panel" id="vis-panel"><p class="hint">Selecciona un nodo del grafo para ver qué se decidió, por qué y cómo.</p></aside>
+</div>
+</section>
+<!-- TAB 3: consultas -->
+<section class="tab" id="tab-qry">
+<h2>Consultar decisiones</h2>
+<div class="row filters">
+<label class="grow">Buscar texto
+          <input id="q-text" placeholder="Palabra en título, contexto, justificación…"/>
+</label>
+<label>Dominio / categoría <select id="q-category"></select></label>
+<label>Estado <select id="q-status"></select></label>
+<label>Faceta<select id="q-facet"></select></label><label>Perspectiva<select id="q-perspective"></select></label><label>Consecuencia<select id="q-impact"></select></label><button class="primary" id="q-go">Consultar</button>
+</div>
+<div class="detail-grid">
+<div id="q-results"></div>
+<aside class="panel" id="q-panel"><p class="hint">Selecciona un resultado para ver qué se decidió, por qué y cómo.</p></aside>
+</div>
+</section>
+</main>
+<script src="app.js?v=5"></script>
+<dialog aria-labelledby="heading-domain" class="selection-popup" id="popup-domain"><h3 id="heading-domain">Dominio primario *</h3><p class="hint">R1–R3: selecciona un único dominio según el objeto de la decisión.</p><label>Dominio primario<select id="f-domain"></select></label><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog><dialog aria-labelledby="heading-category" class="selection-popup" id="popup-category"><h3 id="heading-category">Categoría *</h3><p class="hint">R2–R3: selecciona una categoría del dominio primario.</p><label>Categoría<select id="f-category"></select></label><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog><dialog aria-labelledby="heading-subcategory" class="selection-popup" id="popup-subcategory"><h3 id="heading-subcategory">Subcategoría opcional</h3><p class="hint">Refinamiento opcional de la categoría.</p><label>Subcategoría opcional<select id="f-subcategory"></select></label><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog><dialog aria-labelledby="heading-secondary" class="selection-popup" id="popup-secondary"><h3 id="heading-secondary">Dominios secundarios</h3><p class="hint">R4: justifica cada dominio de manera independiente.</p><div class="checks" id="f-secondary"></div><label>Justificación independiente por dominio<textarea id="f-secondary-evidence"></textarea></label><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog><dialog aria-labelledby="heading-facets" class="selection-popup" id="popup-facets"><h3 id="heading-facets">Facetas y perspectivas</h3><p class="hint">R5: selecciona solo las facetas y perspectivas respaldadas por evidencia.</p><p class="lbl popup-section-title">Facetas de preocupación (F1–F5)</p><div class="checks" id="f-facets"></div><p class="lbl popup-section-title">Perspectivas arquitectónicas (P1–P5)</p><div class="checks" id="f-perspectives"></div><label>Evidencia por faceta y perspectiva<textarea id="f-evidence"></textarea></label><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog><dialog aria-labelledby="heading-impacts" class="selection-popup" id="popup-impacts"><h3 id="heading-impacts">Consecuencias</h3><p class="hint">R6: registra cada efecto por separado de las motivaciones, indicando si es previsto u observado.</p><div id="impact-rows"></div><button id="add-impact" type="button">+ Consecuencia</button><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog><dialog aria-labelledby="heading-related" class="selection-popup" id="popup-related"><h3 id="heading-related">Decisiones relacionadas</h3><p class="hint">Selecciona las decisiones vinculadas; Ctrl/Cmd + clic permite elegir varias.</p><label>Decisiones relacionadas
+                <span class="hint">Definen aristas salientes hacia las decisiones seleccionadas. Ctrl/Cmd + clic para elegir varias.</span>
+<select id="f-related" multiple="" size="4"></select>
+</label><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog><dialog aria-labelledby="heading-purposes" class="selection-popup" id="popup-purposes"><h3 id="heading-purposes">Propósito de la explicación</h3><p class="hint">Selecciona los propósitos que correspondan.</p><div class="checks" id="f-purposes"></div><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog><dialog aria-labelledby="heading-status" class="selection-popup" id="popup-status"><h3 id="heading-status">Estado</h3><p class="hint">Selecciona el estado actual de la decisión.</p><label>Estado
+                <select id="f-status"></select>
+</label><div class="actions"><button class="primary" data-accept="" type="button">Aceptar</button><button data-cancel="" type="button">Cancelar</button></div></dialog></body>
+</html>

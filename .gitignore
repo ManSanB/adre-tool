@@ -1,0 +1,39 @@
+# Archivos generados por Maven
+target/
+*.class
+
+# Base de datos H2 y datos locales
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Configuración de entornos de desarrollo
+.vscode/
+.idea/
+.settings/
+.project
+.classpath
+*.iml
+
+# Archivos de modernización de Java
+.github/modernize/
+
+# Archivos de configuración local y credenciales
+.env
+.env.*
+application-local.properties
+
+# Registros de ejecución
+logs/
+*.log
+
+# Archivos temporales y respaldos
+*.tmp
+*.bak
+*.swp
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

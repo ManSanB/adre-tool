@@ -3,6 +3,7 @@ package cl.ufro.adre.model;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -51,9 +52,33 @@ public class Decision {
     public Set<Consequence> impacts = new HashSet<>();
     @Embeddable
     public static class Consequence {
+
         public String kind;
+
         public String timing;
-        @Column(length=4000) public String description;
+
+        @Column(length = 4000)
+        public String description;
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) {
+                return true;
+            }
+
+            if (!(obj instanceof Consequence other)) {
+                return false;
+            }
+
+            return Objects.equals(kind, other.kind)
+                    && Objects.equals(timing, other.timing)
+                    && Objects.equals(description, other.description);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(kind, timing, description);
+        }
     }
     // ---- Detalles ----
     @Column(length = 4000, nullable = false)
